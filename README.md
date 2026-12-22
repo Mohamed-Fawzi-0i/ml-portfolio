@@ -13,6 +13,7 @@
 | 05 | [Random Forest](05-random-forest/) | Wine Quality · ١٥٩٩ نبيتة · CC BY 4.0 | accuracy 0.809 (شجرة واحدة 0.753) | جاهز |
 | 06 | [K-Means](06-kmeans/) | Penguins · ٣٤٢ بطريق · CC0 | silhouette 0.447 على ٣ مجموعات | جاهز |
 | 07 | [DBSCAN](07-dbscan/) | Old Faithful · ٢٧٢ ثورة · ملك عام | مجموعتين + ٨ noise · silhouette 0.771 | جاهز |
+| 08 | [XGBoost](08-xgboost/) | Telco Churn · ٧٠٣٢ عميل · حقوق أصحاب البيانات | accuracy 0.797 · recall 0.521 (RF 0.785) | جاهز |
 
 PCA مش موجود في السلسلة: مفيش مشروع فيها كان محتاج تقليل أبعاد فعلاً، فالقالب موجود في أي وقت لو داتا أكبر احتاجته.
 
