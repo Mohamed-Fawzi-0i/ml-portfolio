@@ -1,28 +1,28 @@
-# مشاريع Machine Learning الكلاسيكية
+# Machine Learning projects
 
-سلسلة مشاريع صغيرة، كل واحد على داتا حقيقية وبنفس الشكل: تنظيف، تجهيز، رسومات، موديل، تقييم، وتفسير النتايج.
+A series of small projects, each on real data, each in the same shape: cleaning, preprocessing, two figures, a model, evaluation, and an interpretation of the results.
 
-كل مشروع في فولدر لوحده، وفيه الـ notebook كامل و`README.ar.md` بالشرح والنتايج.
+Every project sits in its own folder with the full notebook, an English README, the dataset in `data/`, and the figures it produces.
 
-| # | المشروع | الداتا | أهم نتيجة | الحالة |
-|---|---------|-------|-----------|--------|
-| 01 | [Linear Regression](01-linear-regression/) | Auto-MPG · ٣٩٨ عربية · CC0 | R² = 0.792 على الـ test، متوسط خطأ 2.46 mpg | جاهز |
-| 02 | [Logistic Regression](02-logistic-regression/) | Titanic · ٨٩١ مسافر | accuracy 0.804 · recall 0.667 | جاهز |
-| 03 | [SVC / SVM](03-svc/) | Wine · ١٧٨ عينة · ملك عام | accuracy 0.972 مع scaling (0.694 بدونه) | جاهز |
-| 04 | [Decision Tree](04-decision-tree/) | Heart Disease · ٢٩٧ مريض · ملك عام | accuracy 0.800 بعمق ٣ (0.700 من غير حد) | جاهز |
-| 05 | [Random Forest](05-random-forest/) | Wine Quality · ١٥٩٩ نبيتة · CC BY 4.0 | accuracy 0.809 (شجرة واحدة 0.753) | جاهز |
-| 06 | [K-Means](06-kmeans/) | Penguins · ٣٤٢ بطريق · CC0 | silhouette 0.447 على ٣ مجموعات | جاهز |
-| 07 | [DBSCAN](07-dbscan/) | Old Faithful · ٢٧٢ ثورة · ملك عام | مجموعتين + ٨ noise · silhouette 0.771 | جاهز |
-| 08 | [XGBoost](08-xgboost/) | Telco Churn · ٧٠٣٢ عميل · حقوق أصحاب البيانات | accuracy 0.797 · recall 0.521 (RF 0.785) | جاهز |
+| # | Project | Data | Headline result | Status |
+|---|---------|------|-----------------|--------|
+| 01 | [Linear Regression](01-linear-regression/) | Auto-MPG · 398 cars · CC0 | R² = 0.792 on test, mean error 2.46 mpg | done |
+| 02 | [Logistic Regression](02-logistic-regression/) | Titanic · 891 passengers | accuracy 0.804 · recall 0.667 | done |
+| 03 | [SVC / SVM](03-svc/) | Wine · 178 samples · public domain | accuracy 0.972 with scaling (0.694 without) | done |
+| 04 | [Decision Tree](04-decision-tree/) | Heart Disease · 297 patients · public domain | accuracy 0.800 at depth 3 (0.700 unlimited) | done |
+| 05 | [Random Forest](05-random-forest/) | Wine Quality · 1599 wines · CC BY 4.0 | accuracy 0.809 (single tree 0.753) | done |
+| 06 | [K-Means](06-kmeans/) | Penguins · 342 penguins · CC0 | silhouette 0.447 at k=3 | done |
+| 07 | [DBSCAN](07-dbscan/) | Old Faithful · 272 eruptions · public domain | 2 clusters + 8 noise points · silhouette 0.771 | done |
+| 08 | [XGBoost](08-xgboost/) | Telco Churn · 7032 customers · data © original authors | accuracy 0.797 · recall 0.521 (random forest 0.785) | done |
 
-PCA مش موجود في السلسلة: مفيش مشروع فيها كان محتاج تقليل أبعاد فعلاً، فالقالب موجود في أي وقت لو داتا أكبر احتاجته.
+PCA is not in the series: none of these projects genuinely needed dimensionality reduction, so the slot stays open for a dataset with more columns than these.
 
-## إزاي تشغّل أي مشروع
+## How to run any project
 
-1. افتح الـ notebook من الفولدر بتاعه.
-2. من GitHub: `Open in Colab`، أو نزّله وارفعه على [colab.research.google.com](https://colab.research.google.com).
-3. `Runtime` → `Run all`. مفيش أي تثبيت مطلوب، والداتا موجودة في فولدر `data` جوه كل مشروع، وارفع الفولدر مع الـ notebook في Colab.
+1. Open the notebook in its folder.
+2. From GitHub: `Open in Colab`, or download it and upload it to [colab.research.google.com](https://colab.research.google.com).
+3. `Runtime` → `Run all`. Nothing to install, and the data is in the project's `data` folder, so upload that folder next to the notebook in Colab.
 
-## الترخيص
+## Licence
 
-MIT — شوف [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE).
