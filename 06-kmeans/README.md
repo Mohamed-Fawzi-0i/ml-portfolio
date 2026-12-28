@@ -36,6 +36,10 @@ Cluster sizes at k=3: 87, 123 and 132 penguins.
 3. **Silhouette prefers two groups (0.53) over three (0.45)** while the species say three. That disagreement is normal and worth reading, not a mistake to hide.
 4. **Scaling matters here:** body mass is in the thousands and bill depth in millimetres, so without scaling mass would decide everything on its own.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, keep the four measurements, one `StandardScaler`, one loop over k for inertia and silhouette, one `KMeans` at k=3.
+
 ## What comes next
 
 A method that is allowed to say "this point belongs to no group": DBSCAN.
