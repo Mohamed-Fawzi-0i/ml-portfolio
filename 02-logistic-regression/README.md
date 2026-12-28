@@ -36,6 +36,10 @@ figures/                    the two figures
 3. **Accuracy alone misleads:** 62% of these passengers died, so a model that always answers "died" already scores 0.62. That is why precision and recall are in the table.
 4. **Recall of 0.667 means a third of the real survivors are missed**, which is the number that matters if the decision is about saving people.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, clean it, two plots, one train/test split, one `LogisticRegression`, the three scores printed with `round()`, and the confusion matrix drawn by `ConfusionMatrixDisplay`.
+
 ## What comes next
 
 A decision tree, where the rules are readable instead of coefficients.
