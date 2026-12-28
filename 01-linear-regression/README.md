@@ -39,6 +39,10 @@ The model explains 79% of the variation in fuel economy and is wrong by about 2.
 3. **Origin, at equal weight and year:** US cars do about 2.9 mpg less than European ones, and Japanese cars are roughly level with European.
 4. **The horsepower and displacement coefficients sit near zero** even though both matter in reality, because they repeat what weight already says. That is why a coefficient is never read on its own.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, clean it, two plots, one `corr()`, one train/test split, one `LinearRegression`, four score prints. No helper functions, no custom plotting code.
+
 ## What comes next
 
 The same shape on a yes/no target, with logistic regression.
