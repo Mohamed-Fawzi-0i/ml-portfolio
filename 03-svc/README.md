@@ -34,6 +34,10 @@ figures/       the two figures
 3. **0.97 on 36 test wines is a small-data result**: one wine either way moves it by 0.03, so precision and recall per class are read instead of a single number.
 4. **The model confuses the two classes that overlap**, which is what the per-class table shows.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, one scatter plot, one train/test split, one `StandardScaler`, two `SVC` fits (without and with scaling), one `classification_report`, and one bar chart of the two accuracies.
+
 ## What comes next
 
 A decision tree, where the rules are readable instead of coefficients.
