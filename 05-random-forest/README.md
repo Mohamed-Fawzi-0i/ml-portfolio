@@ -36,6 +36,10 @@ Accuracy 0.809, precision 0.831, recall 0.807 on the test set.
 3. **`alcohol` and `sulphates` carry most of the signal** (0.18 and 0.14), which matches what a winemaker would say.
 4. **Importance is a ranking, not a cause:** it says what the model used, not what makes wine good.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, turn the score into good/not good, one bar chart, one train/test split, one tree, one `RandomForestClassifier` with 300 trees, the scores printed with `round()`.
+
 ## What comes next
 
 The other half of the series, where there is no answer column at all.
