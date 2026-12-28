@@ -1,38 +1,40 @@
-# Sorting wines by grape variety with an SVM
+# Sorting tumours by their cells with an SVM
 
-**Question:** from 13 chemical measurements, which of three grape varieties is this wine?
+**Question:** from 30 measurements taken off a cell sample, is this tumour malignant or benign?
 
 ## The data
 
-**Wine** on Kaggle: [kaggle.com/datasets/uciml/wine](https://www.kaggle.com/datasets/uciml/wine)
-178 samples from three Italian cultivars, 13 chemical columns. Licence: **public domain** (the original file is from UCI).
+**Breast Cancer Wisconsin (Diagnostic)** on Kaggle: [kaggle.com/datasets/uciml/breast-cancer-wisconsin-data](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data)
+569 samples, 30 numeric columns (radius, texture, perimeter, area, smoothness, concavity...), each one given as a mean, a standard error and a worst value. Licence: CC BY 4.0 (the file is the UCI original).
 
 ## Files
 
 ```
-svc.ipynb      the whole project
-README.md      this file
-data/wine.csv  the data
-figures/       the two figures
+svc.ipynb                the whole project
+README.md                this file
+data/breast-cancer.csv   the data
+figures/                 the two figures
 ```
 
 ## How to run it
 
-`df = pd.read_csv("data/wine.csv")`, then `Run all` (in Colab, upload the CSV into a `data` folder next to the notebook).
+`df = pd.read_csv("data/breast-cancer.csv")`, then `Run all` (in Colab, upload the CSV into a `data` folder next to the notebook).
 
 ## Results
 
 | | Accuracy |
 |---|---|
-| Without scaling | 0.694 |
-| **With StandardScaler** | **0.972** |
+| Without scaling | 0.904 |
+| **With StandardScaler** | **0.974** |
+
+On the test set: benign precision 0.960 and recall 1.000, malignant precision 1.000 and recall 0.929.
 
 ## What to take away
 
-1. **Scaling is not a detail:** the same model on the same data jumps from 0.69 to 0.97 once the columns share one scale, because `proline` runs into the thousands while `hue` sits near 1, and the SVM measures distances.
+1. **Scaling is not a detail:** the same model on the same data moves from 0.90 to 0.97 once the columns share one scale, because `area` and `perimeter` run into the thousands while `smoothness` sits near 0.1, and the SVM measures distances.
 2. **Linear regression never needs this**, because each column gets its own coefficient and that coefficient absorbs the column's scale.
-3. **0.97 on 36 test wines is a small-data result**: one wine either way moves it by 0.03, so precision and recall per class are read instead of a single number.
-4. **The model confuses the two classes that overlap**, which is what the per-class table shows.
+3. **0.97 on 114 test samples** means one sample either way moves the score by 0.009, so precision and recall per class are read next to it.
+4. **The gap is real but modest**, because every column here is a positive measurement of the same kind. On data with mixed units the same step moves the score much further, and saying so is more convincing than overselling it.
 
 ## The code
 
