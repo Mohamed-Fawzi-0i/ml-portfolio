@@ -39,6 +39,10 @@ Early stopping halted after 73 of the 500 trees it was allowed.
 4. **The contract columns dominate together** (0.18 and 0.15), just ahead of fibre-optic internet (0.22), which is the same story figure 1 tells by hand.
 5. **Recall near 0.5 for all three is the honest result**, not a bug: churn is 27% of the data and the default 0.5 threshold was used. A retention team would lower the threshold and accept more false alarms.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, clean it, two bar charts, one-hot encoding, one three-way split, one tree, one forest, one `XGBClassifier` with early stopping, and one loop printing the three scores.
+
 ## What comes next
 
 Nothing in this series; the same seven steps work on any tabular problem.
