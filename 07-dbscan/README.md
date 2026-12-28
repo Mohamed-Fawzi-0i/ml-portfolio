@@ -37,6 +37,10 @@ Silhouette on the clustered points: 0.771.
 3. **`eps` is the whole model:** 0.2 turns 25 eruptions into noise and 0.5 merges everything into one cluster, so showing the three values is the honest way to report it.
 4. **A silhouette of 0.77 is high because the two groups really are separated**, and it is computed without the noise points, which the algorithm never assigned.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, one scatter plot, one `StandardScaler`, one loop over three `eps` values, one `DBSCAN` at eps=0.3.
+
 ## What comes next
 
 The series is complete; any new model takes the same shape.
