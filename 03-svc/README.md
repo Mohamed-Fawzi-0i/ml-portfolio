@@ -5,7 +5,7 @@
 ## The data
 
 **Breast Cancer Wisconsin (Diagnostic)** on Kaggle: [kaggle.com/datasets/uciml/breast-cancer-wisconsin-data](https://www.kaggle.com/datasets/uciml/breast-cancer-wisconsin-data)
-569 samples, 30 numeric columns (radius, texture, perimeter, area, smoothness, concavity...), each one given as a mean, a standard error and a worst value. Licence: CC BY 4.0 (the file is the UCI original).
+569 samples, 30 numeric columns (radius, texture, perimeter, area, smoothness, concavity...), each one given as a mean, a standard error and a worst value. Licence: CC BY 4.0.
 
 ## Files
 
