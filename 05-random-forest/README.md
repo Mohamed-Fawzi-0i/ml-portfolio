@@ -5,7 +5,7 @@
 ## The data
 
 **Pima Indians Diabetes** on Kaggle: [kaggle.com/datasets/uciml/pima-indians-diabetes-database](https://www.kaggle.com/datasets/uciml/pima-indians-diabetes-database)
-768 patients, 8 numeric columns (glucose, blood pressure, skin thickness, insulin, BMI, age...), 268 of them with diabetes. Licence: as listed on the Kaggle page (the file is the UCI original).
+768 patients, 8 numeric columns (glucose, blood pressure, skin thickness, insulin, BMI, age...), 268 of them with diabetes. Licence: as listed on the Kaggle page.
 
 ## Files
 
