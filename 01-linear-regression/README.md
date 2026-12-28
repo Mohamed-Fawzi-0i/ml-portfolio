@@ -41,7 +41,7 @@ The model explains 79% of the variation in fuel economy and is wrong by about 2.
 
 ## The code
 
-Every step is a few plain lines of pandas and scikit-learn: read the CSV, clean it, two plots, one `corr()`, one train/test split, one `LinearRegression`, four score prints. No helper functions, no custom plotting code.
+Every step is a few plain lines of pandas, seaborn and scikit-learn: read the CSV, clean it, two plots, one `sns.heatmap(df.corr(...))` for the correlation matrix, one train/test split, one `LinearRegression`, four score prints. No helper functions, no custom plotting code.
 
 ## What comes next
 
