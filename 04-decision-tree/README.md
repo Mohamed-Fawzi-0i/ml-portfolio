@@ -36,6 +36,10 @@ Accuracy 0.800, precision 0.786, recall 0.786 on the test set.
 3. **The first question the tree asks is `thal`**, the thalassemia result, not age or cholesterol: the same handful of columns a cardiologist would reach for.
 4. **No scaling anywhere:** a tree compares a column with itself, so units never matter, which is the difference from SVM and k-means.
 
+## The code
+
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, drop the rows with holes, one loop over `max_depth`, one `plot_tree`, and the scores printed with `round()`.
+
 ## What comes next
 
 One tree is noisy, so average three hundred of them.
