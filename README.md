@@ -10,7 +10,7 @@ Every project sits in its own folder with the full notebook, an English README, 
 | 02 | [Logistic Regression](02-logistic-regression/) | Titanic · 891 passengers | accuracy 0.804 · recall 0.667 | done |
 | 03 | [SVC / SVM](03-svc/) | Breast Cancer Wisconsin · 569 samples · CC BY 4.0 | accuracy 0.974 with scaling (0.904 without) | done |
 | 04 | [Decision Tree](04-decision-tree/) | Heart Disease · 297 patients · public domain | accuracy 0.800 at depth 3 (0.700 unlimited) | done |
-| 05 | [Random Forest](05-random-forest/) | Pima Diabetes · 768 patients | accuracy 0.734 (single tree 0.669) | done |
+| 05 | [Random Forest](05-random-forest/) | Pima Diabetes · 768 patients | accuracy 0.734 (single tree 0.682) | done |
 | 06 | [K-Means](06-kmeans/) | Penguins · 342 penguins · CC0 | silhouette 0.447 at k=3 | done |
 | 07 | [DBSCAN](07-dbscan/) | Old Faithful · 272 eruptions · public domain | 2 clusters + 8 noise points · silhouette 0.771 | done |
 | 08 | [XGBoost](08-xgboost/) | Telco Churn · 7032 customers · data © original authors | accuracy 0.797 · recall 0.521 (random forest 0.785) | done |
