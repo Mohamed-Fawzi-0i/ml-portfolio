@@ -34,7 +34,7 @@ Accuracy 0.727, precision 0.658, recall 0.463 on the test set.
 ## What to take away
 
 1. **The forest beats the tree on both counts** (0.727 against 0.688 on test, 0.770 against 0.743 on cross-validation), which is what averaging 300 trees does to their individual mistakes.
-2. **Parameters were chosen on the training set only.** `cross_val_score` with 5 folds picked the depth and the leaf size, the models were refitted on the whole training set, and the test set was used once, at the end.
+2. **Parameters were chosen on the training set only.** `GridSearchCV` with `cv=5` picked the depth and the leaf size, the models were refitted on the whole training set, and the test set was used once, at the end.
 3. **Tuning did not flatter the model.** The untuned forest scored 0.734 on this one split and the tuned one 0.727, a difference of one patient in 154. That is inside the noise, and the cross-validation comparison is the more reliable of the two numbers.
 4. **Recall is 0.463**, so at the default threshold the forest misses more than half of the patients who have diabetes. The fix is a lower threshold, not a different model.
 5. **Five columns use 0 where nothing was measured** (Insulin 374 times, SkinThickness 227, BloodPressure 35, BMI 11, Glucose 5). Those zeros go to NaN and then to the median of their column, so the median comes from real readings only.
@@ -42,7 +42,7 @@ Accuracy 0.727, precision 0.658, recall 0.463 on the test set.
 
 ## The code
 
-Every step is a few plain lines of pandas and scikit-learn: read the CSV, replace the zeros with the median of their column, one bar chart, one train/test split, a small loop over candidate depths scored with `cross_val_score`, one tree, one `RandomForestClassifier` with 300 trees tuned the same way, the scores printed with `round()`.
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, replace the zeros with the median of their column, one bar chart, one train/test split, `GridSearchCV` over the candidate depths, one tree, one `RandomForestClassifier` with 300 trees tuned the same way, the scores printed with `round()`.
 
 ## What comes next
 
