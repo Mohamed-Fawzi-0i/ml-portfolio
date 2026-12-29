@@ -24,16 +24,16 @@ figures/              the two figures
 
 | | Train | Test |
 |---|---|---|
-| One tree | 1.000 | 0.669 |
+| One tree | 1.000 | 0.682 |
 | **300 trees** | 1.000 | **0.734** |
 
-Accuracy 0.734, precision 0.638, recall 0.556 on the test set.
+Accuracy 0.734, precision 0.644, recall 0.537 on the test set.
 
 ## What to take away
 
-1. **The difference between tree and forest shows on the test column only** (0.73 against 0.67), which is what averaging 300 trees does to their individual mistakes.
+1. **The difference between tree and forest shows on the test column only** (0.73 against 0.68), which is what averaging 300 trees does to their individual mistakes.
 2. **1.00 on train is not an achievement**, it is a warning: the tree can memorise the rows.
-3. **Five columns use 0 where nothing was measured** (Insulin 374 times, SkinThickness 227, BloodPressure 35, BMI 11, Glucose 5). A glucose of 0 is not a reading, so those zeros become the median of their column before anything is fitted.
+3. **Five columns use 0 where nothing was measured** (Insulin 374 times, SkinThickness 227, BloodPressure 35, BMI 11, Glucose 5). A glucose of 0 is not a reading, so those zeros go to NaN first and then become the median of their column, which means the median comes from real readings only, not from the zeros.
 4. **`Glucose` and `BMI` carry most of the signal** (0.27 and 0.16), which is what a doctor would expect.
 5. **Importance is a ranking, not a cause:** it says what the model used, not what causes diabetes.
 
