@@ -42,7 +42,7 @@ Accuracy 0.727, precision 0.658, recall 0.463 on the test set.
 
 ## The code
 
-Every step is a few plain lines of pandas and scikit-learn: read the CSV, replace the zeros with the median of their column, one bar chart, one train/test split, `GridSearchCV` over the candidate depths, one tree, one `RandomForestClassifier` with 300 trees tuned the same way, the scores printed with `round()`.
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, replace the zeros with the median of their column, one bar chart, one train/test split, `GridSearchCV` over the candidate depths with `verbose=2` so every fit is printed, one tree, one `RandomForestClassifier` with 300 trees tuned the same way, the scores printed with `round()`.
 
 ## What comes next
 
