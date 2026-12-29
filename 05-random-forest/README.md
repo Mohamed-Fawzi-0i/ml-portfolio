@@ -22,24 +22,27 @@ figures/              the two figures
 
 ## Results
 
-| | Train | Test |
-|---|---|---|
-| One tree | 1.000 | 0.682 |
-| **300 trees** | 1.000 | **0.734** |
+Both models are tuned with 5-fold cross-validation on the training set, then refitted and scored on the test set once.
 
-Accuracy 0.734, precision 0.644, recall 0.537 on the test set.
+| | Train | Test | Mean CV |
+|---|---|---|---|
+| One tree (best depth 3) | 0.769 | 0.688 | 0.743 |
+| **300 trees (best depth 4, leaf 3)** | 0.824 | **0.727** | **0.770** |
+
+Accuracy 0.727, precision 0.658, recall 0.463 on the test set.
 
 ## What to take away
 
-1. **The difference between tree and forest shows on the test column only** (0.73 against 0.68), which is what averaging 300 trees does to their individual mistakes.
-2. **1.00 on train is not an achievement**, it is a warning: the tree can memorise the rows.
-3. **Five columns use 0 where nothing was measured** (Insulin 374 times, SkinThickness 227, BloodPressure 35, BMI 11, Glucose 5). A glucose of 0 is not a reading, so those zeros go to NaN first and then become the median of their column, which means the median comes from real readings only, not from the zeros.
-4. **`Glucose` and `BMI` carry most of the signal** (0.27 and 0.16), which is what a doctor would expect.
-5. **Importance is a ranking, not a cause:** it says what the model used, not what causes diabetes.
+1. **The forest beats the tree on both counts** (0.727 against 0.688 on test, 0.770 against 0.743 on cross-validation), which is what averaging 300 trees does to their individual mistakes.
+2. **Parameters were chosen on the training set only.** `cross_val_score` with 5 folds picked the depth and the leaf size, the models were refitted on the whole training set, and the test set was used once, at the end.
+3. **Tuning did not flatter the model.** The untuned forest scored 0.734 on this one split and the tuned one 0.727, a difference of one patient in 154. That is inside the noise, and the cross-validation comparison is the more reliable of the two numbers.
+4. **Recall is 0.463**, so at the default threshold the forest misses more than half of the patients who have diabetes. The fix is a lower threshold, not a different model.
+5. **Five columns use 0 where nothing was measured** (Insulin 374 times, SkinThickness 227, BloodPressure 35, BMI 11, Glucose 5). Those zeros go to NaN and then to the median of their column, so the median comes from real readings only.
+6. **`Glucose` (0.40) and `BMI` (0.17) carry most of the signal**, then `Age` (0.12) and `Insulin` (0.10). Importance is a ranking, not a cause.
 
 ## The code
 
-Every step is a few plain lines of pandas and scikit-learn: read the CSV, replace the zeros with the median of their column, one bar chart, one train/test split, one tree, one `RandomForestClassifier` with 300 trees, the scores printed with `round()`.
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, replace the zeros with the median of their column, one bar chart, one train/test split, a small loop over candidate depths scored with `cross_val_score`, one tree, one `RandomForestClassifier` with 300 trees tuned the same way, the scores printed with `round()`.
 
 ## What comes next
 
