@@ -13,7 +13,7 @@
 kmeans.ipynb         the whole project
 README.md            this file
 data/penguins.csv    the data
-figures/             the two figures
+figures/             the three figures
 ```
 
 ## How to run it
@@ -38,7 +38,7 @@ Cluster sizes at k=3: 87, 123 and 132 penguins.
 
 ## The code
 
-Every step is a few plain lines of pandas and scikit-learn: read the CSV, keep the four measurements, one `StandardScaler`, one loop over k for inertia and silhouette, one `KMeans` at k=3.
+Every step is a few plain lines of pandas and scikit-learn: read the CSV, keep the four measurements, one `StandardScaler`, two plain loops over k (one for inertia, one for silhouette), two line plots, one `KMeans` at k=3.
 
 ## What comes next
 
